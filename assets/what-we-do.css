@@ -93,6 +93,7 @@
   max-width:none;
   padding:0 0 clamp(20px,2.5vw,36px) clamp(37px,3.5vw,47px);
 }
+.local-package .what-we-do-scope .service-body {padding:0;}
 .local-package .what-we-do .service-body p {max-width:72ch;}
 .local-package .what-we-do .service-body .text-link {
   display:inline-flex;
