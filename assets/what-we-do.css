@@ -3,7 +3,14 @@
   color:var(--ink);
   border:0;
   border-radius:20px;
-  padding-block:clamp(36px,6.3vw,92px);
+  padding-block:clamp(36px,6.3vw,92px) clamp(28px,4vw,58px);
+  margin-block-end:clamp(28px,3.8vw,52px);
+}
+.local-package .what-we-do + :is(#about,.services-catalog,.mvp-cost) {
+  padding-block-start:clamp(16px,2.1vw,30px);
+}
+.local-package .what-we-do + .project-details {
+  padding-block-start:clamp(30px,4.4vw,60px);
 }
 .local-package .what-we-do .section-head {
   display:grid;
