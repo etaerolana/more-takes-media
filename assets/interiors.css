@@ -1465,7 +1465,6 @@
   object-position:center bottom;
 }
 .local-package .catalog-hero-crew img:nth-child(2) {height:clamp(162px,27vw,386px);}
-.local-package .catalog-alias {padding-block-start:0;}
 .local-package .catalog-quick-links ul {
   display:flex;
   flex-wrap:wrap;

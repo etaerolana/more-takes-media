@@ -7,15 +7,10 @@
 }
 .local-package .what-we-do .section-head {
   display:grid;
-  grid-template-columns:21% minmax(0,1fr) 48px;
+  grid-template-columns:minmax(0,1fr) 48px;
   gap:20px;
   align-items:start;
   margin-block-end:clamp(24px,3.8vw,52px);
-}
-.local-package .what-we-do .section-head > .eyebrow {
-  margin:0;
-  padding-block-start:.7em;
-  color:#68468f;
 }
 .local-package .what-we-do .section-head > div {padding:0;}
 .local-package .what-we-do .section-head h2 {
@@ -110,7 +105,6 @@
     grid-template-columns:minmax(0,1fr) 26px;
     gap:10px 12px;
   }
-  .local-package .what-we-do .section-head > .eyebrow {grid-column:1/-1;padding:0;}
   .local-package .what-we-do .section-head h2 {margin-block-end:10px;}
   .local-package :is(#scope.what-we-do,.what-we-do) .services-scene {grid-template-columns:minmax(0,1fr);gap:22px;}
   .local-package .what-we-do .service-figure {position:static;padding:0;min-height:0;}
