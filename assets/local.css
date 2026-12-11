@@ -1,0 +1,66 @@
+.local-package .button:disabled {opacity:.55;cursor:not-allowed;transform:none;box-shadow:none;}
+.local-package .header-action {inline-size:218px;}
+.local-package .header-action span {flex-shrink:0;}
+.local-package .compact-hero {padding-block:clamp(24px,3vw,44px);grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);}
+.local-package .compact-hero .hero-art {width:min(100%,360px);margin-inline:auto;}
+.local-package .compact-hero .art-top {padding:0;}
+.local-package .portfolio-slot {
+  display:grid;place-content:center;text-align:center;min-height:clamp(180px,23vw,300px);
+  background:linear-gradient(145deg,#f6f1fb,var(--lavender));border:1px solid var(--line);border-radius:24px;
+  padding:var(--space-in);margin-bottom:20px;
+}
+.local-package .portfolio-slot p {font:600 var(--type-h2)/1.35 Onest,sans-serif;margin:0 0 6px;}
+.local-package .portfolio-slot small,.local-package .client-slot {color:var(--muted);}
+.local-package .client-slot {background:#f6f1fb;border-radius:20px;text-align:center;margin:0;padding:24px;}
+.local-package .format-actions {display:flex;flex-direction:column;align-items:flex-start;gap:8px;}
+.local-package .format-actions .button {inline-size:min(100%,290px);white-space:normal;}
+.local-package .format-copy .format-details {margin-top:16px;border-top:1px solid var(--line);scroll-margin-top:12px;}
+.local-package .format-details summary {cursor:pointer;padding:12px 0;color:var(--deep-purple);font-weight:600;min-height:44px;}
+.local-package .format-details .service-body {padding:4px 0 0;}
+.local-package .format-details .service-body p,.local-package .format-details .service-points {font-size:15px;}
+.local-package .format-detail-actions {display:flex;flex-direction:column;gap:8px;}
+.local-package .scope-formats {display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 24px;}
+.local-package .scope-formats a {display:inline-flex;align-items:center;min-height:44px;background:white;border-radius:20px;color:var(--deep-purple);padding:8px 14px;}
+.local-package .contact-grid {grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px var(--grid-gap);align-items:start;}
+.local-package .contact-grid .brief-form {grid-column:2;grid-row:1/span 2;}
+.local-package .contact-grid .contact-copy {grid-column:1;grid-row:1;}
+.local-package .contact-grid .contact-character {grid-column:1;grid-row:2;margin:0;align-self:start;justify-content:flex-start;}
+.local-package .contact-grid .contact-character img {width:min(180px,100%);height:auto;}
+.local-package #brief-form h2 {margin-top:0;}
+.local-package .brief-form label {overflow-wrap:anywhere;}
+.local-package .brief-error {color:#783d5b;font-weight:600;}
+.local-package .draft-actions {display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.local-package .draft-actions .button {margin:0;}
+.local-package #brief-output {resize:vertical;}
+.local-package .page-contacts #copy-details {margin-top:20px;}
+.local-package .page-contacts #details {scroll-margin-top:12px;}
+.local-package .anchor-alias {display:block;position:relative;}
+.local-package :is(#crew,#brief-form,#contacts,#details,#formats,#work,#scope,#about,#approach,#faq,#top) {scroll-margin-top:12px;}
+.local-package .skip-link:focus-visible {position:fixed;top:8px;}
+.local-package .page-contacts dd,.local-package .contact-email {overflow-wrap:anywhere;}
+.local-package .about-page .about.section {scroll-margin-top:12px;}
+@media (max-width:860px) {
+  .local-package .header .header-action {inline-size:auto;max-width:180px;white-space:normal;}
+}
+@media (max-width:780px) {
+  .local-package .compact-hero .hero-art {width:min(58%,260px);align-self:flex-end;}
+  .local-package .contact-grid {display:flex;flex-direction:column;}
+  .local-package .contact-grid .brief-form {width:100%;}
+  .local-package .contact-grid .contact-character {margin:0;align-self:flex-start;}
+  .local-package .budget-grid,.local-package .services-scene {min-width:0;}
+}
+@media (max-width:380px) {
+  .local-package .header .header-action {max-width:165px;}
+  .local-package .header .header-action span {display:none;}
+}
+html:has(.local-package) {scroll-padding-top:84px;}
+@media (max-width:860px) {
+  html:has(.local-package) {scroll-padding-top:72px;}
+}
+@media (prefers-reduced-motion:reduce) {
+  html:has(.local-package) {scroll-behavior:auto;}
+}
+.local-package .section-head .page-h0 {white-space:normal;overflow-wrap:normal;}
+.local-package .contact-grid .contact-character {margin-top:24px;}
+.local-package .contact-grid .brief-form {grid-row:1;}
+.local-package .formats-grid:has(details[open]) {align-items:start;}
