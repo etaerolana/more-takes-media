@@ -49,10 +49,14 @@
       link.setAttribute('href', language === 'en'
         ? target.pathname.split('/').pop()+target.search+target.hash : initial);
     });
-    const formats = document.querySelectorAll('.format-card:not([hidden])').length;
     const count = document.querySelector('#format-count');
-    if (count) count.textContent = language === 'en'
-      ? `Showing ${formats} of 13 formats` : `Показано ${formats} из 13 направлений`;
+    if (count) {
+      const cards = [...document.querySelectorAll('#formats-grid .format-card')];
+      const shown = cards.filter(card => !card.hidden).length;
+      count.textContent = language === 'en'
+        ? `Showing ${shown} of ${cards.length} formats`
+        : `Показано ${shown} из ${cards.length} направлений`;
+    }
     document.querySelectorAll('[data-language]').forEach(button => {
       button.setAttribute('aria-pressed',String(button.dataset.language===language));
     });

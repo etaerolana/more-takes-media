@@ -21,3 +21,10 @@
 @media (max-width:590px) {
   .local-package .formats .format-podcast .podcast-control-image {width:96%;}
 }
+
+.local-package .formats .catalog-mvp-card {
+  --set-color:linear-gradient(145deg,#dbc7ea,#c3a9dc 56%,#ad8cc9);
+}
+.local-package .formats .catalog-mvp-card .format-visual > .format-scene {
+  grid-row:1 / -1;
+}
