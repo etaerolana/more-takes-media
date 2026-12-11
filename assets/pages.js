@@ -280,7 +280,7 @@ if (copyDetails) {
 }
 
 const filters = [...document.querySelectorAll('[data-format-filter]')];
-const cards = [...document.querySelectorAll('#services .format-card')];
+const cards = [...document.querySelectorAll('#formats-grid .format-card')];
 function filterFormats(key) {
   let count = 0;
   cards.forEach(card => {
@@ -294,6 +294,17 @@ function filterFormats(key) {
 filters.forEach(button => button.addEventListener('click', () => {
   filterFormats(button.dataset.formatFilter);
 }));
+
+document.querySelectorAll('.what-we-do').forEach(section => {
+  const scenes = section.querySelectorAll('[data-what-we-do-scene]');
+  section.addEventListener('toggle', event => {
+    const row = event.target;
+    if (!row.open || !row.hasAttribute('data-what-we-do-row')) return;
+    scenes.forEach(scene => {
+      scene.hidden = scene.dataset.whatWeDoScene !== row.dataset.whatWeDoRow;
+    });
+  }, true);
+});
 
 const relatedTrack = document.querySelector('#related-track');
 if (relatedTrack) {

@@ -685,6 +685,27 @@
 .local-package.interior #clients.section {padding-block:clamp(22px,3.8vw,48px);}
 .local-package.interior #clients .section-head {margin-block-end:0;}
 .local-package.service-page #clients .section-head .muted {margin-block-start:clamp(16px,1.8vw,24px);}
+.local-package #clients .client-logo-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(10px,1.6vw,22px);
+  margin:clamp(22px,3vw,40px) 0 0;
+  padding:0;
+  list-style:none;
+}
+.local-package #clients .client-logo-grid li {
+  display:grid;
+  place-items:center;
+  min-height:clamp(64px,8vw,108px);
+  padding:12px;
+  border-radius:16px;
+  background:#eee2f6;
+  color:#60427d;
+  font-weight:550;
+}
+@media (max-width:620px) {
+  .local-package #clients .client-logo-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
 
 /* Scope uses the same content rhythm as the homepage's cost and principle groups. */
 .local-package.service-page #scope {

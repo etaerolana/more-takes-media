@@ -1,0 +1,121 @@
+.local-package :is(#scope.what-we-do,.what-we-do) {
+  background:#f4eef9;
+  color:var(--ink);
+  border:0;
+  border-radius:20px;
+  padding-block:clamp(36px,6.3vw,92px);
+}
+.local-package .what-we-do .section-head {
+  display:grid;
+  grid-template-columns:21% minmax(0,1fr) 48px;
+  gap:20px;
+  align-items:start;
+  margin-block-end:clamp(24px,3.8vw,52px);
+}
+.local-package .what-we-do .section-head > .eyebrow {
+  margin:0;
+  padding-block-start:.7em;
+  color:#68468f;
+}
+.local-package .what-we-do .section-head > div {padding:0;}
+.local-package .what-we-do .section-head h2 {
+  margin-block:0 16px;
+  font:600 var(--heading-section,clamp(28px,3.2vw,42px))/1.28 Unbounded,Onest,sans-serif;
+  letter-spacing:-.04em;
+}
+.local-package .what-we-do .section-head .muted {
+  max-inline-size:62ch;
+  margin:0;
+  color:var(--muted);
+}
+.local-package .what-we-do .section-head > .index-mark {
+  display:block;
+  position:static;
+  color:#b497d2;
+  margin:0;
+  font-size:clamp(21px,3.4vw,47px);
+  line-height:1;
+}
+.local-package :is(#scope.what-we-do,.what-we-do) .services-scene {
+  display:grid;
+  grid-template-columns:minmax(0,.29fr) minmax(0,.71fr);
+  align-items:start;
+  gap:clamp(22px,3.6vw,50px);
+}
+.local-package .what-we-do .service-figure {
+  display:grid;
+  justify-items:center;
+  align-content:start;
+  align-self:start;
+  position:sticky;
+  top:calc(var(--header-height,72px) + 18px);
+  width:100%;
+  min-width:0;
+  padding:clamp(14px,2.4vw,34px) 0 0;
+  text-align:center;
+}
+.local-package .what-we-do .service-figure img {
+  width:100%;
+  height:clamp(180px,23vw,324px);
+  object-fit:contain;
+  object-position:center bottom;
+}
+.local-package .what-we-do .service-figure img[hidden] {display:none;}
+.local-package .what-we-do .scene-caption {
+  display:block;
+  max-inline-size:100%;
+  color:#624e77;
+  font-size:var(--body-copy,17px);
+  margin-block-start:13px;
+}
+.local-package .what-we-do .service-list,
+.local-package .what-we-do .service-list details {
+  min-width:0;
+  border-color:#d6c9e5;
+}
+.local-package .what-we-do .service-list summary {
+  grid-template-columns:30px minmax(0,1fr) 24px;
+  gap:clamp(10px,1.25vw,17px);
+  padding-block:clamp(16px,2vw,28px);
+}
+.local-package .what-we-do .service-list h3 {
+  color:var(--ink);
+  font:600 var(--heading-card,clamp(20px,2vw,27px))/1.32 Onest,sans-serif;
+  letter-spacing:-.025em;
+}
+.local-package .what-we-do .service-list summary:hover h3 {opacity:.76;}
+.local-package .what-we-do .service-list .service-no {color:#68468f;}
+.local-package .what-we-do .service-plus::before,
+.local-package .what-we-do .service-plus::after {background:#68468f;}
+.local-package .what-we-do .service-body {
+  max-width:none;
+  padding:0 0 clamp(20px,2.5vw,36px) clamp(37px,3.5vw,47px);
+}
+.local-package .what-we-do .service-body p {max-width:72ch;}
+.local-package .what-we-do .service-body .text-link {
+  display:inline-flex;
+  align-items:center;
+  padding:10px 0;
+  color:#5c3c82;
+}
+.local-package .what-we-do .services-bottom {color:var(--muted);}
+.local-package .what-we-do .mvp-scope-columns {grid-template-columns:1fr;}
+.local-package .what-we-do .mvp-service-start::before {content:none;}
+
+@media (max-width:950px) {
+  .local-package :is(#scope.what-we-do,.what-we-do) .services-scene {grid-template-columns:minmax(0,.26fr) minmax(0,.74fr);}
+}
+@media (max-width:760px) {
+  .local-package .what-we-do .section-head {
+    grid-template-columns:minmax(0,1fr) 26px;
+    gap:10px 12px;
+  }
+  .local-package .what-we-do .section-head > .eyebrow {grid-column:1/-1;padding:0;}
+  .local-package .what-we-do .section-head h2 {margin-block-end:10px;}
+  .local-package :is(#scope.what-we-do,.what-we-do) .services-scene {grid-template-columns:minmax(0,1fr);gap:22px;}
+  .local-package .what-we-do .service-figure {position:static;padding:0;min-height:0;}
+  .local-package .what-we-do .service-figure img {width:min(100%,230px);height:clamp(158px,42vw,210px);}
+  .local-package .what-we-do .scene-caption {margin-block-start:8px;}
+  .local-package .what-we-do .service-list summary {grid-template-columns:23px minmax(0,1fr) 18px;}
+  .local-package .what-we-do .service-body {padding-inline-start:0;}
+}
