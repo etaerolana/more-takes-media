@@ -1,0 +1,38 @@
+/* Type sizes measured on the client's home hero. */
+.index-page #main > .hero {
+  --hero-title-size:clamp(50px,5.3vw,76px);
+  --hero-title-en-size:clamp(45px,5.1vw,73px);
+  --hero-spark-size:38px;
+  --hero-intro-size:21px;
+  --hero-description-size:17px;
+}
+
+.index-page #main > .hero #hero-title {font-size:var(--hero-title-size);}
+html[lang="en"] .index-page #main > .hero #hero-title {font-size:var(--hero-title-en-size);}
+.index-page #main > .hero #hero-title .spark {font-size:var(--hero-spark-size);}
+html[lang="en"] .index-page #main > .hero #hero-title .spark {font-size:30px;}
+.index-page #main > .hero .hero-copy > .intro {font-size:var(--hero-intro-size);}
+.index-page #main > .hero .hero-copy > .hero-description {font-size:var(--hero-description-size);}
+.index-page #main > .hero .hero-copy .button {font-size:15px;}
+
+@media (max-width:1100px) {
+  .index-page #main > .hero {
+    --hero-title-size:57px;
+    --hero-title-en-size:53px;
+    --hero-spark-size:30px;
+  }
+}
+@media (max-width:900px) {
+  .index-page #main > .hero {
+    --hero-title-size:48px;
+    --hero-title-en-size:43px;
+    --hero-description-size:16px;
+  }
+}
+@media (max-width:760px) {
+  .index-page #main > .hero {
+    --hero-title-size:clamp(38px,9vw,61px);
+    --hero-title-en-size:clamp(36px,9vw,61px);
+    --hero-intro-size:20px;
+  }
+}
