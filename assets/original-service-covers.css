@@ -1,0 +1,40 @@
+/* Original client silhouettes. Reserve the label row and crop only the cloud base. */
+.local-package .formats .format-visual.original-service-cover {
+  grid-template-rows:auto minmax(0,1fr);
+  overflow:hidden;
+}
+.local-package .formats .original-service-cover .format-label {
+  position:relative;
+  z-index:3;
+}
+.local-package .formats .original-service-scene {
+  position:absolute;
+  inset:48px 0 0;
+  min-height:0;
+  overflow:hidden;
+  isolation:isolate;
+}
+.local-package .formats .original-service-scene img {
+  position:absolute;
+  display:block;
+  bottom:-22%;
+  left:56%;
+  transform:translateX(-50%);
+  width:82%;
+  height:122%;
+  max-width:none;
+  max-height:none;
+  margin:0;
+  object-fit:contain;
+  object-position:center bottom;
+}
+.local-package .formats .original-service-wide img {
+  bottom:-15%;
+  left:50%;
+  width:94%;
+  height:115%;
+}
+@media (max-width:760px) {
+  .local-package .formats .original-service-cover .original-service-scene {top:42px;}
+  .local-package .formats .original-service-scene img {left:54%;width:92%;}
+}

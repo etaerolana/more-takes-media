@@ -237,7 +237,30 @@ for (const [field, invalid, errorText] of validators) {
 }
 form.noValidate = true;
 
-form.addEventListener('submit', event => {
+const submitButton = form.querySelector('.submit');
+const statusText = {
+  sending: 'Отправляем заявку…',
+  success: 'Спасибо! Заявка отправлена. Мы свяжемся с вами.',
+  error: 'Не удалось отправить заявку. Попробуйте ещё раз или позвоните нам.',
+};
+// Скрытое поле-ловушка: боты заполняют его, люди — нет.
+const honeypot = document.createElement('input');
+honeypot.type = 'text';
+honeypot.name = 'company';
+honeypot.tabIndex = -1;
+honeypot.autocomplete = 'off';
+honeypot.hidden = true;
+form.append(honeypot);
+
+const staticPreview = location.hostname.endsWith('.github.io');
+if (staticPreview) {
+  const note = document.querySelector('#preview-note');
+  if (note) note.textContent = document.documentElement.lang === 'en'
+    ? 'Preview: sending is available on the production server.'
+    : 'В предпросмотре заявка не отправляется. Отправка доступна на рабочем сайте.';
+}
+
+form.addEventListener('submit', async event => {
   event.preventDefault();
   clearFormPreview();
   let firstInvalid;
@@ -254,8 +277,40 @@ form.addEventListener('submit', event => {
     firstInvalid.focus();
     return;
   }
+  if (staticPreview) {
+    previewResult.textContent = document.documentElement.lang === 'en'
+      ? 'The fields are valid. The request has not been submitted.'
+      : 'Поля заполнены. Заявка не отправлена: это предпросмотр.';
+    previewResult.hidden = false;
+    previewResult.focus();
+    return;
+  }
+  submitButton.disabled = true;
+  previewResult.textContent = uiText(statusText.sending);
   previewResult.hidden = false;
-  previewResult.focus();
+  try {
+    const payload = new FormData(form);
+    if (work) payload.set('work', work);
+    const response = await fetch('send.php', {
+      method: 'POST',
+      body: payload,
+      headers: { Accept: 'application/json' },
+    });
+    const result = await response.json().catch(() => null);
+    if (!response.ok || !result?.ok) throw new Error('send-failed');
+    previewResult.textContent = uiText(statusText.success);
+    form.reset();
+    hasExplicitFormat = false;
+    work = '';
+    showWork();
+    for (const [field] of validators) updateFieldError(field, '');
+  } catch {
+    previewResult.textContent = uiText(statusText.error);
+  } finally {
+    submitButton.disabled = false;
+    previewResult.hidden = false;
+    previewResult.focus();
+  }
 });
 document.querySelector('#brief-fields').disabled = false;
 

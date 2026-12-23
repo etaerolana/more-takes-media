@@ -1,0 +1,11 @@
+/* Блок кейсов: видео Kinescope + подпись */
+.cases-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.case-card{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:14px}
+.case-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:#19181d}
+.case-frame iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.case-copy{padding:0 6px 8px;display:flex;flex-direction:column;gap:8px}
+.case-copy .small-pill{margin:0;align-self:flex-start}
+.case-copy h3{font-size:20px;font-weight:500;letter-spacing:-.4px;margin:0}
+.case-copy p{font-size:13px;line-height:1.7;color:var(--muted);margin:0}
+.cases-note{margin:26px 0 0}
+@media(max-width:860px){.cases-grid{grid-template-columns:1fr}}
