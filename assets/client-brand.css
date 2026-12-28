@@ -28,12 +28,41 @@ html:has(.local-package) { scroll-padding-top: 100px; }
   background-repeat: no-repeat;
 }
 @media (max-width: 860px) {
-  .local-package { --header-height: 84px; }
-  html:has(.local-package) { scroll-padding-top: 84px; }
-  .local-package .header .logo { width: 76px; flex-basis: 76px; }
+  .local-package { --header-height: 62px; }
+  html:has(.local-package) { scroll-padding-top: 62px; }
+  .local-package .header-position { top: 0; }
+  .local-package .header-position .header.is-scrolled { transform: none; }
+  .local-package .header .logo { width: 54px; flex-basis: 54px; }
+  .local-package .header .button.header-action {
+    min-height: 44px;
+    padding-inline: 14px;
+    white-space: nowrap;
+  }
+  .local-package main a.button:is(.dark, .secondary):not(.choice-card) {
+    width: min(100%, 290px);
+    min-height: 56px;
+    padding: 10px 20px;
+    gap: 8px;
+  }
+  .local-package .restored-crew .crew-last .button { font-size: 13px; }
+  .local-package main .format-card .format-actions .button:is(.dark, .secondary) {
+    width: 100%;
+    min-height: 48px;
+    padding: 8px;
+    gap: 5px;
+  }
+  .local-package main .format-card .format-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    align-items: stretch;
+  }
+  .local-package main .related-services .format-card .format-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .local-package #brief-form .submit { min-height: 56px; }
 }
 @media (max-width: 350px) {
-  .local-package .header .logo { width: 66px; flex-basis: 66px; }
+  .local-package .header .button.header-action { padding-inline: 9px; }
 }
 
 .local-package .footer-top .logo { width: 140px; flex: 0 1 140px; min-width: 0; }
@@ -85,8 +114,7 @@ html:has(.local-package) { scroll-padding-top: 100px; }
   font-size: 13px;
 }
 .gallery-stage .case-copy h3 { font-size: clamp(16px, 1.5vw, 22px); }
-.gallery-stage .case-copy :is(.small-pill, p),
-.gallery-stage .is-playing .case-copy { display: none; }
+.gallery-stage .case-copy :is(.small-pill, p) { display: none; }
 .gallery-stage [data-orientation="portrait"] .case-copy {
   width: 31.640625%;
   margin-inline: auto;
@@ -149,6 +177,15 @@ html:has(.local-package) { scroll-padding-top: 100px; }
   align-items: center;
   text-align: center;
 }
+@media (max-width: 860px) {
+  .local-package #cases :is(.gallery-contact, .cases-note) { width: 100%; }
+  .local-package #cases :is(.gallery-contact, .cases-note) .button,
+  .local-package #cases .work-all-link {
+    inline-size: min(100%, 290px);
+    padding-inline: 16px;
+    gap: 8px;
+  }
+}
 .local-package #cases .button .action-arrow { flex-shrink: 0; }
 .local-package #cases .button .action-arrow::before { top: 5.5px; }
 .local-package #cases .button .action-arrow::after { top: 1.5px; }
@@ -161,17 +198,15 @@ html:has(.local-package) { scroll-padding-top: 100px; }
   margin: 0;
 }
 @media (max-width: 900px) {
-  .local-package #cases {
-    grid-template-columns: minmax(0, 1fr);
-    container-type: inline-size;
-  }
+  .local-package #cases { grid-template-columns: minmax(0, 1fr); }
   .gallery-strip button { grid-template-columns: min(46%, 200px) 1fr; }
-  .gallery-stage:has([data-orientation="portrait"].is-active) {
-    aspect-ratio: auto;
-    height: min(177.7778cqw, 97.7778svh);
-  }
-  .gallery-stage [data-orientation="portrait"] :is(.case-frame, .case-copy) {
-    width: min(100%, 55svh);
+  .gallery-stage [data-orientation="portrait"] .case-frame { margin: 0; }
+  .gallery-stage [data-orientation="portrait"] .case-copy {
+    inset: 0 0 0 31.640625%;
+    width: auto;
+    justify-content: center;
+    background: none;
+    color: var(--ink);
   }
   .gallery-stage .case-copy { padding: 26px 10px 8px; }
   .gallery-stage .case-copy h3 { font-size: 15px; }
@@ -232,3 +267,23 @@ html:has(.local-package) { scroll-padding-top: 100px; }
 @media (prefers-reduced-motion: reduce) {
   .gallery-strip button { transition: none; }
 }
+
+html:has(.gallery-dialog[open]) { overflow: hidden; }
+.local-package .gallery-dialog {
+  width: min(1120px, calc(100% - 24px), 145dvh);
+}
+.local-package .gallery-dialog.is-portrait {
+  width: min(480px, calc(100% - 24px), 48dvh);
+}
+.local-package .gallery-dialog .format-dialog-heading {
+  display: flex;
+  align-items: center;
+  padding: clamp(12px, 2vw, 22px);
+}
+.local-package .gallery-dialog .format-dialog-heading h2 {
+  font-size: clamp(16px, 1.6vw, 24px);
+  padding: 0;
+}
+.local-package .gallery-dialog .format-dialog-copy { padding: clamp(12px, 2vw, 22px); }
+.gallery-dialog .case-frame { margin: auto; }
+.gallery-dialog.is-portrait .case-frame { aspect-ratio: 9/16; }
