@@ -6,23 +6,6 @@
   const strip = document.createElement('div');
   strip.className = 'gallery-strip';
 
-  const dialog = document.createElement('dialog');
-  dialog.className = 'format-dialog gallery-dialog';
-  dialog.setAttribute('aria-labelledby', 'gallery-title');
-  dialog.innerHTML = `
-    <div class="format-dialog-heading">
-      <button type="button" class="icon-close" aria-label="Закрыть окно">×</button>
-      <h2 id="gallery-title"></h2>
-    </div>
-    <div class="format-dialog-copy"></div>`;
-  const screen = dialog.querySelector('.format-dialog-copy');
-  dialog.querySelector('.icon-close').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => {
-    if (event.target === dialog) dialog.close();
-  });
-  dialog.addEventListener('close', () => screen.replaceChildren());
-  document.body.append(dialog);
-
   const durations = {
     aXSMgmMkqk6aFGpexqTRar: '0:57',
     kQm6c2G5WEAWXfTHrsTc9L: '2:17',
@@ -64,7 +47,7 @@
 
   let current = -1;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  cards.forEach((card, index) => {
+  const players = cards.map((card, index) => {
     const player = card.querySelector('iframe');
     const cover = document.createElement('button');
     cover.className = 'gallery-play';
@@ -72,19 +55,14 @@
     cover.setAttribute('aria-label', '▶ ' + card.dataset.workTitle);
     cover.append(buttons[index].querySelector('img').cloneNode());
     player.replaceWith(cover);
-    cover.setAttribute('aria-haspopup', 'dialog');
     cover.addEventListener('click', () => {
-      dialog.querySelector('h2').textContent = card.querySelector('h3').textContent;
-      dialog.classList.toggle('is-portrait', card.dataset.orientation === 'portrait');
-      const frame = document.createElement('div');
-      frame.className = 'case-frame';
-      const video = player.cloneNode();
-      video.src = player.dataset.src + '?autoplay=1';
-      frame.append(video);
-      screen.replaceChildren(frame);
-      dialog.showModal();
+      player.src = player.dataset.src + '?autoplay=1';
+      cover.replaceWith(player);
+      card.classList.add('is-playing');
+      player.focus({ preventScroll: true });
     });
     stage.append(card);
+    return { player, cover };
   });
 
   function selectVideo(index) {
@@ -99,6 +77,12 @@
       card.getAnimations({ subtree: true }).forEach(animation => animation.cancel());
     });
     if (previous < 0) return;
+    const { player, cover } = players[previous];
+    if (player.isConnected) {
+      player.replaceWith(cover);
+      player.removeAttribute('src');
+      cards[previous].classList.remove('is-playing');
+    }
     if (reducedMotion.matches) return;
     const options = { duration: 280, easing: 'ease-in-out' };
     if (cards[previous].dataset.orientation === cards[current].dataset.orientation) {
