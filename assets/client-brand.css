@@ -48,9 +48,14 @@ html:has(.local-package) { scroll-padding-top: 116px; }
   display: grid;
   overflow: visible;
   isolation: isolate;
+  grid-column: 2;
+  grid-row: 1 / 3;
+  grid-template-rows: subgrid;
 }
 .gallery-stage .case-card {
-  grid-area: 1 / 1;
+  grid-area: 1 / 1 / 3 / 2;
+  display: grid;
+  grid-template-rows: subgrid;
   min-width: 0;
   opacity: 0;
   pointer-events: none;
@@ -90,7 +95,8 @@ html:has(.local-package) { scroll-padding-top: 116px; }
   align-items: center;
   width: min(100%, 1104px);
   gap: clamp(12px, 1.5vw, 24px);
-  container-type: inline-size;
+  grid-template-rows: auto auto;
+  row-gap: 14px;
   margin-inline: auto;
 }
 .local-package #cases .gallery-arrow {
@@ -100,34 +106,52 @@ html:has(.local-package) { scroll-padding-top: 116px; }
   max-width: 52px;
   display: grid;
   place-items: center;
-  align-self: start;
-  margin-top: calc((100cqw - 104px - 2 * clamp(12px, 1.5vw, 24px)) * .28125 - 26px);
+  grid-row: 1;
+  align-self: center;
   position: static;
   transform: none;
   background: var(--ink);
   color: var(--white);
 }
 .local-package #cases .gallery-arrow:hover { background: var(--deep-purple); }
-.local-package #cases .gallery-previous i { margin-left: 3px; }
-.local-package #cases .gallery-next i { margin-right: 3px; }
+.local-package #cases .gallery-arrow i {
+  width: 10px;
+  height: 10px;
+  border-width: 2px 2px 0 0;
+  margin: 0;
+}
+.local-package #cases .gallery-previous i { margin-left: 6px; }
+.local-package #cases .gallery-next i { margin-right: 6px; }
 .local-package #cases :is(.gallery-contact, .cases-note) { width: min(100%, 290px); }
 .local-package #cases :is(.gallery-contact, .cases-note) .button,
 .local-package #cases .work-all-link {
   display: flex;
   width: min(100%, 290px);
-  padding-inline: clamp(28px, 4vw, 52px);
+  padding: 10px 16px;
   gap: 12px;
   justify-content: center;
   align-items: center;
   text-align: center;
 }
 .local-package #cases .button .action-arrow { flex-shrink: 0; }
+.local-package #cases .button .action-arrow::before { top: 5.5px; }
+.local-package #cases .button .action-arrow::after { top: 1.5px; }
+.local-package #cases .gallery-arrow:hover:not(:active) { transform: none; }
+.gallery-stage .case-card:not(.is-active) .gallery-play::before,
+.gallery-stage .case-card:not(.is-active) .gallery-play::after { visibility: hidden; }
 .local-package #cases :is(.cases-note, .work-all-link, .gallery-contact) { margin: 0 auto; }
 @media (max-width: 700px) {
-  .local-package #cases .related-controls { grid-template-columns: 1fr 1fr; }
-  .gallery-stage { grid-column: 1 / -1; grid-row: 2; }
-  .local-package #cases .gallery-arrow { margin-top: 0; height: 44px; width: 44px; }
-  .local-package #cases .gallery-arrow:first-child { justify-self: end; }
+  .local-package #cases .related-controls { grid-template-columns: 1fr; }
+  .gallery-stage { grid-column: 1; }
+  .local-package #cases .gallery-arrow {
+    grid-column: 1;
+    z-index: 2;
+    height: 40px;
+    width: 40px;
+    margin-inline: 8px;
+  }
+  .local-package #cases .gallery-arrow:first-child { justify-self: start; }
+  .local-package #cases .gallery-arrow:last-child { justify-self: end; }
 }
 @media (max-width: 860px) {
   .local-package .footer-top .logo { width: 98px; flex-basis: 98px; }
@@ -152,6 +176,7 @@ html:has(.local-package) { scroll-padding-top: 116px; }
   display: grid;
   place-items: center;
   width: clamp(52px, 6vw, 82px);
+  height: clamp(52px, 6vw, 82px);
   aspect-ratio: 1;
   background: #634489cc;
   color: white;
@@ -165,8 +190,9 @@ html:has(.local-package) { scroll-padding-top: 116px; }
   position: absolute;
   z-index: 1;
   inset: 50% auto auto 50%;
-  transform: translate(-40%, -50%);
+  transform: translate(-50%, -50%);
   width: clamp(16px, 1.6vw, 22px);
+  height: clamp(16px, 1.6vw, 22px);
   aspect-ratio: 1;
   background: white;
   clip-path: polygon(0 0, 100% 50%, 0 100%);
@@ -177,8 +203,7 @@ html:has(.local-package) { scroll-padding-top: 116px; }
 @media (prefers-reduced-motion: no-preference) {
   .gallery-play img { transition: transform .65s ease; }
   .gallery-play:hover img { transform: scale(1.035); }
-  .gallery-play::after { transition: background .2s, scale .3s; }
-  .gallery-play:hover::after { scale: 1.1; }
+  .gallery-play::after { transition: background .2s; }
 }
 @media (prefers-reduced-motion: reduce) {
   .gallery-strip button { transition: none; }
