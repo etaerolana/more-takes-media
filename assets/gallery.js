@@ -19,25 +19,56 @@
     return button;
   });
 
-  function selectVideo(index) {
-    if (stage.firstElementChild === cards[index]) return;
-    stage.querySelector('iframe')?.removeAttribute('src');
-    stage.replaceChildren(cards[index]);
-    const player = cards[index].querySelector('iframe');
+  let current = -1;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const players = cards.map((card, index) => {
+    const player = card.querySelector('iframe');
     const cover = document.createElement('button');
     cover.className = 'gallery-play';
     cover.type = 'button';
-    cover.setAttribute('aria-label', '▶ ' + cards[index].dataset.workTitle);
+    cover.setAttribute('aria-label', '▶ ' + card.dataset.workTitle);
     cover.append(buttons[index].querySelector('img').cloneNode());
+    player.replaceWith(cover);
     cover.addEventListener('click', () => {
       player.src = player.dataset.src + '?autoplay=1';
-      cover.remove();
-      player.focus();
+      cover.replaceWith(player);
+      player.focus({ preventScroll: true });
     });
-    player.removeAttribute('src');
-    player.parentElement.querySelector('.gallery-play')?.remove();
-    player.after(cover);
-    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    stage.append(card);
+    return { player, cover };
+  });
+
+  function selectVideo(index, direction = Math.sign(index - current)) {
+    if (index === current) return;
+    const previous = current;
+    current = index;
+    cards.forEach((card, i) => {
+      const active = i === current;
+      card.inert = !active;
+      card.classList.toggle('is-active', active);
+      buttons[i].setAttribute('aria-pressed', String(active));
+      card.getAnimations().forEach(animation => animation.cancel());
+    });
+    if (previous < 0) return;
+    const { player, cover } = players[previous];
+    if (player.isConnected) {
+      player.replaceWith(cover);
+      player.removeAttribute('src');
+    }
+    if (reducedMotion.matches) return;
+    const options = { duration: 540, easing: 'cubic-bezier(.22,.75,.22,1)' };
+    cards[previous].animate([
+      { opacity: 1, transform: 'translateX(0)' },
+      { opacity: 0, transform: 'translateX(' + (-direction * 12) + '%)' }
+    ], options);
+    cards[current].animate([
+      { opacity: 0, transform: 'translateX(' + (direction * 22) + '%)' },
+      { opacity: 1, transform: 'translateX(0)' }
+    ], options);
+    cards[current].querySelector('.case-copy').animate([
+      { opacity: 0, transform: 'translateY(12px)' },
+      { opacity: 1, transform: 'translateY(0)' }
+    ], { ...options, delay: 100, fill: 'backwards' });
   }
 
   const controls = document.createElement('div');
@@ -60,8 +91,7 @@
     label();
     new MutationObserver(label).observe(document.documentElement, { attributeFilter: ['lang'] });
     button.addEventListener('click', () => {
-      const current = cards.indexOf(stage.firstElementChild);
-      selectVideo((current + step + cards.length) % cards.length);
+      selectVideo((current + step + cards.length) % cards.length, step);
     });
     return button;
   }
