@@ -13,6 +13,7 @@
     const poster = document.createElement('img');
     poster.src = 'assets/' + card.dataset.workId + '.jpg';
     poster.alt = '';
+    button.dataset.orientation = card.dataset.orientation || 'landscape';
     button.append(poster);
     button.addEventListener('click', () => selectVideo(index));
     strip.append(button);
@@ -38,7 +39,7 @@
     return { player, cover };
   });
 
-  function selectVideo(index, direction = Math.sign(index - current)) {
+  function selectVideo(index) {
     if (index === current) return;
     const previous = current;
     current = index;
@@ -56,31 +57,9 @@
       player.removeAttribute('src');
     }
     if (reducedMotion.matches) return;
-    const options = { duration: 980, easing: 'cubic-bezier(.42,0,.24,1)' };
-    const outgoing = cards[previous].querySelector('.case-frame');
-    const incoming = cards[current].querySelector('.case-frame');
-    const sweep = direction > 0 ? 'to right' : 'to left';
-    const mask = 'linear-gradient(' + sweep + ', transparent 25%, black 75%)';
-    cards[previous].animate([{ opacity: 1 }, { opacity: 1 }], options);
-    outgoing.querySelector('img').animate([
-      { transform: 'scale(1)', filter: 'blur(0)' },
-      { transform: 'scale(1.16)', filter: 'blur(6px)' }
-    ], options);
-    incoming.animate([
-      { maskImage: mask, maskSize: '300% 100%', maskPosition: direction > 0 ? '0% 50%' : '100% 50%' },
-      { maskImage: mask, maskSize: '300% 100%', maskPosition: direction > 0 ? '100% 50%' : '0% 50%' }
-    ], options);
-    incoming.querySelector('img').animate([
-      { transform: 'scale(1.18)', filter: 'blur(5px)' },
-      { transform: 'scale(1)', filter: 'blur(0)' }
-    ], { ...options, duration: 1250 });
-    cards[previous].querySelector('.case-copy').animate([
-      { opacity: 1 }, { opacity: 0 }
-    ], { duration: 200, fill: 'forwards' });
-    cards[current].querySelector('.case-copy').animate([
-      { opacity: 0, transform: 'translateY(12px)' },
-      { opacity: 1, transform: 'translateY(0)' }
-    ], { ...options, duration: 500, delay: 360, fill: 'backwards' });
+    const options = { duration: 280, easing: 'ease-in-out' };
+    cards[previous].animate([{ opacity: 1 }, { opacity: 0 }], options);
+    cards[current].animate([{ opacity: 0 }, { opacity: 1 }], options);
   }
 
   const controls = document.createElement('div');
@@ -102,7 +81,7 @@
     label();
     new MutationObserver(label).observe(document.documentElement, { attributeFilter: ['lang'] });
     button.addEventListener('click', () => {
-      selectVideo((current + step + cards.length) % cards.length, step);
+      selectVideo((current + step + cards.length) % cards.length);
     });
     return button;
   }

@@ -68,6 +68,22 @@ html:has(.local-package) { scroll-padding-top: 116px; }
 .gallery-stage .case-card { padding: 0; border: 0; background: transparent; }
 .gallery-stage .case-copy { padding: 0; }
 .gallery-stage .small-pill { display: none; }
+.gallery-stage .case-frame { align-self: center; justify-self: center; }
+.gallery-stage [data-orientation="portrait"] .case-frame {
+  aspect-ratio: 9/16;
+  width: 31.640625%;
+}
+.gallery-stage [data-orientation="portrait"] .case-copy { text-align: center; }
+.gallery-strip [data-orientation="portrait"] img {
+  object-fit: contain;
+  background: #d7c6e7;
+}
+@media (max-width: 700px) {
+  .gallery-stage [data-orientation="portrait"] .case-frame {
+    width: clamp(150px, 55%, 240px);
+  }
+  .gallery-stage .case-copy { align-self: start; }
+}
 .gallery-stage .case-frame { box-shadow: 0 22px 40px -18px #38244f66, 0 5px 12px #38244f1c; }
 .gallery-strip {
   display: grid;
@@ -82,11 +98,11 @@ html:has(.local-package) { scroll-padding-top: 116px; }
   background: transparent;
   cursor: pointer;
   border-radius: 4px;
-  transition: opacity .35s, transform .45s, box-shadow .4s;
+  transition: opacity .2s, box-shadow .2s;
   opacity: .7;
 }
 .gallery-strip img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: inherit; }
-.gallery-strip button[aria-pressed="true"] { opacity: 1; transform: translateY(-5px); box-shadow: 0 8px 18px #41245c33; outline: 2px solid #69448e; outline-offset: 3px; }
+.gallery-strip button[aria-pressed="true"] { opacity: 1; box-shadow: 0 8px 18px #41245c33; outline: 2px solid #69448e; outline-offset: 3px; }
 .gallery-strip button:focus-visible { outline: 3px solid #251e30; outline-offset: 4px; }
 .gallery-strip button:hover { opacity: 1; }
 .local-package #cases .related-controls {
@@ -136,7 +152,10 @@ html:has(.local-package) { scroll-padding-top: 116px; }
 .local-package #cases .button .action-arrow { flex-shrink: 0; }
 .local-package #cases .button .action-arrow::before { top: 5.5px; }
 .local-package #cases .button .action-arrow::after { top: 1.5px; }
-.local-package #cases .gallery-arrow:hover:not(:active) { transform: none; }
+.local-package #cases .button:is(.dark,.secondary):is(:hover,:active):not(:disabled),
+.local-package #cases .button:is(.dark,.secondary):hover:not(:disabled) .action-arrow {
+  transform: none;
+}
 .gallery-stage .case-card:not(.is-active) .gallery-play::before,
 .gallery-stage .case-card:not(.is-active) .gallery-play::after { visibility: hidden; }
 .local-package #cases :is(.cases-note, .work-all-link, .gallery-contact) { margin: 0 auto; }
@@ -201,8 +220,7 @@ html:has(.local-package) { scroll-padding-top: 116px; }
 .gallery-play:focus-visible { outline: 3px solid white; outline-offset: -6px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .gallery-play img { transition: transform .65s ease; }
-  .gallery-play:hover img { transform: scale(1.035); }
+
   .gallery-play::after { transition: background .2s; }
 }
 @media (prefers-reduced-motion: reduce) {
