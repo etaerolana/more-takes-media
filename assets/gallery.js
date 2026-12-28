@@ -40,6 +40,32 @@
     buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
   }
 
-  gallery.replaceChildren(stage, strip);
+  const controls = document.createElement('div');
+  controls.className = 'related-controls';
+  const actions = gallery.querySelectorAll('.gallery-contact, .cases-note, .work-all-link');
+  function arrow(step, symbol) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'button secondary related-arrow';
+    const icon = document.createElement('span');
+    icon.setAttribute('aria-hidden', 'true');
+    icon.textContent = symbol;
+    button.append(icon);
+    function label() {
+      const english = document.documentElement.lang === 'en';
+      button.setAttribute('aria-label', step < 0
+        ? (english ? 'Previous video' : 'Предыдущее видео')
+        : (english ? 'Next video' : 'Следующее видео'));
+    }
+    label();
+    new MutationObserver(label).observe(document.documentElement, { attributeFilter: ['lang'] });
+    button.addEventListener('click', () => {
+      const current = cards.indexOf(stage.firstElementChild);
+      selectVideo((current + step + cards.length) % cards.length);
+    });
+    return button;
+  }
+  controls.append(arrow(-1, '‹'), strip, arrow(1, '›'));
+  gallery.replaceChildren(stage, controls, ...actions);
   selectVideo(0);
 })();

@@ -3,7 +3,7 @@ html:has(.local-package) { scroll-padding-top: 116px; }
 .local-package .header .logo { width: 105px; flex: 0 0 105px; }
 .local-package .header .logo img { width: 100%; height: auto; max-height: 90px; object-fit: contain; }
 
-.local-package.index-page #work #cases {
+.local-package #work #cases {
   background: linear-gradient(125deg, #f4effb, #e4d6f4);
   border-radius: 4px;
   position: relative;
@@ -11,7 +11,7 @@ html:has(.local-package) { scroll-padding-top: 116px; }
   --corner: linear-gradient(#ac96c1, #ac96c1);
   --mark: clamp(12px, 1.4vw, 20px);
 }
-.local-package.index-page #work #cases::before {
+.local-package #work #cases::before {
   content: "";
   position: absolute;
   inset: clamp(10px, 1.25vw, 18px);
@@ -36,7 +36,7 @@ html:has(.local-package) { scroll-padding-top: 116px; }
 
 .local-package .footer-top .logo { width: 140px; flex: 0 1 140px; min-width: 0; }
 .local-package .footer-top .logo img { width: 100%; height: auto; max-height: none; }
-.local-package.index-page #work #cases {
+.local-package #work #cases {
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(12px, 2vw, 26px);
 }
@@ -65,7 +65,35 @@ html:has(.local-package) { scroll-padding-top: 116px; }
 .gallery-strip button:focus-visible { outline: 3px solid #251e30; outline-offset: 4px; }
 .gallery-strip button:hover { opacity: .8; }
 .gallery-contact { margin: 32px 0 0; text-align: center; }
-.gallery-contact .text-link { font-size: 16px; }
+.local-package #cases .gallery-contact .text-link {
+  font-size: 15px;
+  line-height: 1.7;
+  font-weight: 500;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 5px;
+}
+.gallery-contact .text-link span { margin-left: 24px; }
+.local-package #cases .related-controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  width: min(100%, 1064px);
+  margin-inline: auto;
+}
+.local-package #cases .related-arrow {
+  width: 44px;
+  min-height: 44px;
+  max-width: 44px;
+  justify-content: center;
+  padding: 0;
+}
+.local-package #cases .related-arrow span { font: 400 27px/1 Onest, sans-serif; }
+.local-package #cases :is(.cases-note, .work-all-link, .gallery-contact) { margin: 0 auto; }
+@media (max-width: 540px) {
+  .local-package #cases .related-controls { grid-template-columns: 1fr 1fr; }
+  .gallery-strip { grid-column: 1 / -1; grid-row: 1; margin-bottom: 8px; }
+  .local-package #cases .related-arrow:first-child { justify-self: end; }
+}
 @media (max-width: 860px) {
   .local-package .footer-top .logo { width: 98px; flex-basis: 98px; }
   .gallery-strip img { aspect-ratio: 1; }
