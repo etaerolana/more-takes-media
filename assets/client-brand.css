@@ -138,11 +138,12 @@ html:has(.local-package) { scroll-padding-top: 116px; }
 }
 .local-package #cases .gallery-previous i { margin-left: 6px; }
 .local-package #cases .gallery-next i { margin-right: 6px; }
-.local-package #cases :is(.gallery-contact, .cases-note) { width: min(100%, 290px); }
+.local-package #cases :is(.gallery-contact, .cases-note) { width: fit-content; max-width: 100%; }
 .local-package #cases :is(.gallery-contact, .cases-note) .button,
 .local-package #cases .work-all-link {
   display: flex;
-  width: min(100%, 290px);
+  inline-size: fit-content;
+  max-inline-size: 100%;
   padding: 10px 16px;
   gap: 12px;
   justify-content: center;
@@ -209,7 +210,7 @@ html:has(.local-package) { scroll-padding-top: 116px; }
   position: absolute;
   z-index: 1;
   inset: 50% auto auto 50%;
-  transform: translate(-50%, -50%);
+  transform: translate(-33.333%, -50%);
   width: clamp(16px, 1.6vw, 22px);
   height: clamp(16px, 1.6vw, 22px);
   aspect-ratio: 1;
