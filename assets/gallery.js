@@ -6,16 +6,41 @@
   const strip = document.createElement('div');
   strip.className = 'gallery-strip';
 
+  const durations = {
+    aXSMgmMkqk6aFGpexqTRar: '0:57',
+    kQm6c2G5WEAWXfTHrsTc9L: '2:17',
+    emzpBdAsWB6rXVbRFBNVK6: '4:45',
+    vqrxot5oS9YpVgGNBXGEau: '0:59',
+    agBxCHNgBA3bf6sK7oZoq5: '2:05'
+  };
+
   const buttons = cards.map((card, index) => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.setAttribute('aria-label', card.dataset.workTitle);
+    const label = card.querySelector('h3');
+    const duration = document.createElement('span');
+    duration.textContent = durations[card.dataset.workId];
+    label.after(duration);
+    const caption = document.createElement('span');
+    caption.append(label.textContent, duration.cloneNode(true));
     const poster = document.createElement('img');
     poster.src = 'assets/' + card.dataset.workId + '.jpg';
     poster.alt = '';
     button.dataset.orientation = card.dataset.orientation || 'landscape';
-    button.append(poster);
-    button.addEventListener('click', () => selectVideo(index));
+    const thumb = document.createElement('span');
+    thumb.className = 'gallery-thumb';
+    thumb.append(poster);
+    button.append(thumb, caption);
+    button.addEventListener('click', () => {
+      const keyboard = button.matches(':focus-visible');
+      const previous = buttons[current];
+      strip.insertBefore(previous, button);
+      selectVideo(index);
+      if (keyboard) previous.focus({ preventScroll: true });
+      if (stage.getBoundingClientRect().top < document.querySelector('.header').offsetHeight) {
+        stage.scrollIntoView({ block: 'start', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+      }
+    });
     strip.append(button);
     return button;
   });
@@ -33,6 +58,7 @@
     cover.addEventListener('click', () => {
       player.src = player.dataset.src + '?autoplay=1';
       cover.replaceWith(player);
+      card.classList.add('is-playing');
       player.focus({ preventScroll: true });
     });
     stage.append(card);
@@ -47,45 +73,25 @@
       const active = i === current;
       card.inert = !active;
       card.classList.toggle('is-active', active);
-      buttons[i].setAttribute('aria-pressed', String(active));
+      buttons[i].hidden = active;
       card.getAnimations({ subtree: true }).forEach(animation => animation.cancel());
     });
     if (previous < 0) return;
     const { player, cover } = players[previous];
     if (player.isConnected) {
       player.replaceWith(cover);
+      cards[previous].classList.remove('is-playing');
       player.removeAttribute('src');
     }
     if (reducedMotion.matches) return;
     const options = { duration: 280, easing: 'ease-in-out' };
-    cards[previous].animate([{ opacity: 1 }, { opacity: 0 }], options);
+    if (cards[previous].dataset.orientation === cards[current].dataset.orientation) {
+      cards[previous].animate([{ opacity: 1 }, { opacity: 0 }], options);
+    }
     cards[current].animate([{ opacity: 0 }, { opacity: 1 }], options);
   }
 
-  const controls = document.createElement('div');
-  controls.className = 'related-controls';
   const actions = gallery.querySelectorAll('.gallery-contact, .cases-note, .work-all-link');
-  function arrow(step) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'button dark gallery-arrow ' + (step < 0 ? 'gallery-previous' : 'gallery-next');
-    const icon = document.createElement('i');
-    icon.setAttribute('aria-hidden', 'true');
-    button.append(icon);
-    function label() {
-      const english = document.documentElement.lang === 'en';
-      button.setAttribute('aria-label', step < 0
-        ? (english ? 'Previous video' : 'Предыдущее видео')
-        : (english ? 'Next video' : 'Следующее видео'));
-    }
-    label();
-    new MutationObserver(label).observe(document.documentElement, { attributeFilter: ['lang'] });
-    button.addEventListener('click', () => {
-      selectVideo((current + step + cards.length) % cards.length);
-    });
-    return button;
-  }
-  controls.append(arrow(-1), stage, arrow(1));
-  gallery.replaceChildren(controls, strip, ...actions);
+  gallery.replaceChildren(stage, strip, ...actions);
   selectVideo(0);
 })();
