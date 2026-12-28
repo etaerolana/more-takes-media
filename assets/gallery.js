@@ -56,31 +56,35 @@
       player.removeAttribute('src');
     }
     if (reducedMotion.matches) return;
-    const options = { duration: 540, easing: 'cubic-bezier(.22,.75,.22,1)' };
+    const options = { duration: 720, easing: 'cubic-bezier(.42,0,.18,1)' };
+    const distance = direction * 100;
     cards[previous].animate([
       { opacity: 1, transform: 'translateX(0)' },
-      { opacity: 0, transform: 'translateX(' + (-direction * 12) + '%)' }
+      { opacity: 1, transform: 'translateX(' + -distance + '%)' }
     ], options);
     cards[current].animate([
-      { opacity: 0, transform: 'translateX(' + (direction * 22) + '%)' },
-      { opacity: 1, transform: 'translateX(0)' }
+      { transform: 'translateX(' + distance + '%)' },
+      { transform: 'translateX(0)' }
     ], options);
+    cards[current].querySelector('.gallery-play img').animate([
+      { transform: 'scale(1.12)' },
+      { transform: 'scale(1)' }
+    ], { ...options, duration: 1050 });
     cards[current].querySelector('.case-copy').animate([
-      { opacity: 0, transform: 'translateY(12px)' },
+      { opacity: 0, transform: 'translateY(14px)' },
       { opacity: 1, transform: 'translateY(0)' }
-    ], { ...options, delay: 100, fill: 'backwards' });
+    ], { ...options, duration: 420, delay: 300, fill: 'backwards' });
   }
 
   const controls = document.createElement('div');
   controls.className = 'related-controls';
   const actions = gallery.querySelectorAll('.gallery-contact, .cases-note, .work-all-link');
-  function arrow(step, symbol) {
+  function arrow(step) {
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'button dark related-arrow';
-    const icon = document.createElement('span');
+    button.className = 'button dark gallery-arrow ' + (step < 0 ? 'gallery-previous' : 'gallery-next');
+    const icon = document.createElement('i');
     icon.setAttribute('aria-hidden', 'true');
-    icon.textContent = symbol;
     button.append(icon);
     function label() {
       const english = document.documentElement.lang === 'en';
@@ -95,7 +99,7 @@
     });
     return button;
   }
-  controls.append(arrow(-1, '‹'), stage, arrow(1, '›'));
+  controls.append(arrow(-1), stage, arrow(1));
   gallery.replaceChildren(controls, strip, ...actions);
   selectVideo(0);
 })();
