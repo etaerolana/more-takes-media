@@ -64,34 +64,29 @@ html:has(.local-package) { scroll-padding-top: 116px; }
 .gallery-strip button[aria-pressed="true"] { outline: 2px solid #69448e; outline-offset: 3px; }
 .gallery-strip button:focus-visible { outline: 3px solid #251e30; outline-offset: 4px; }
 .gallery-strip button:hover { opacity: .8; }
-.gallery-contact { margin: 32px 0 0; text-align: center; }
-.local-package #cases .gallery-contact .text-link {
-  font-size: 15px;
-  line-height: 1.7;
-  font-weight: 500;
-  border-bottom: 1px solid currentColor;
-  padding-bottom: 5px;
-}
-.gallery-contact .text-link span { margin-left: 24px; }
 .local-package #cases .related-controls {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  width: min(100%, 1064px);
+  width: min(100%, 1104px);
+  gap: clamp(12px, 1.5vw, 24px);
   margin-inline: auto;
 }
 .local-package #cases .related-arrow {
-  width: 44px;
-  min-height: 44px;
-  max-width: 44px;
+  width: 52px;
+  min-height: 52px;
+  max-width: 52px;
+  align-self: start;
+  margin-top: clamp(64px, 13vw, 220px);
   justify-content: center;
   padding: 0;
 }
-.local-package #cases .related-arrow span { font: 400 27px/1 Onest, sans-serif; }
+.local-package #cases .related-arrow span { font: 400 36px/1 Onest, sans-serif; }
 .local-package #cases :is(.cases-note, .work-all-link, .gallery-contact) { margin: 0 auto; }
-@media (max-width: 540px) {
+@media (max-width: 700px) {
   .local-package #cases .related-controls { grid-template-columns: 1fr 1fr; }
-  .gallery-strip { grid-column: 1 / -1; grid-row: 1; margin-bottom: 8px; }
+  .gallery-stage { grid-column: 1 / -1; grid-row: 2; }
+  .local-package #cases .related-arrow { margin-top: 0; min-height: 44px; width: 44px; }
   .local-package #cases .related-arrow:first-child { justify-self: end; }
 }
 @media (max-width: 860px) {

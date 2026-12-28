@@ -46,7 +46,7 @@
   function arrow(step, symbol) {
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'button secondary related-arrow';
+    button.className = 'button dark related-arrow';
     const icon = document.createElement('span');
     icon.setAttribute('aria-hidden', 'true');
     icon.textContent = symbol;
@@ -65,7 +65,7 @@
     });
     return button;
   }
-  controls.append(arrow(-1, '‹'), strip, arrow(1, '›'));
-  gallery.replaceChildren(stage, controls, ...actions);
+  controls.append(arrow(-1, '‹'), stage, arrow(1, '›'));
+  gallery.replaceChildren(controls, strip, ...actions);
   selectVideo(0);
 })();
