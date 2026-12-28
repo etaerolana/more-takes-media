@@ -1,6 +1,6 @@
-.local-package { --header-height: 116px; }
-html:has(.local-package) { scroll-padding-top: 116px; }
-.local-package .header .logo { width: 105px; flex: 0 0 105px; }
+.local-package { --header-height: 100px; }
+html:has(.local-package) { scroll-padding-top: 100px; }
+.local-package .header .logo { width: 96px; flex: 0 0 96px; }
 .local-package .header .logo img { width: 100%; height: auto; max-height: 90px; object-fit: contain; }
 
 .local-package #work #cases {
@@ -28,12 +28,12 @@ html:has(.local-package) { scroll-padding-top: 116px; }
   background-repeat: no-repeat;
 }
 @media (max-width: 860px) {
-  .local-package { --header-height: 96px; }
-  html:has(.local-package) { scroll-padding-top: 96px; }
-  .local-package .header .logo { width: 84px; flex-basis: 84px; }
+  .local-package { --header-height: 84px; }
+  html:has(.local-package) { scroll-padding-top: 84px; }
+  .local-package .header .logo { width: 76px; flex-basis: 76px; }
 }
 @media (max-width: 350px) {
-  .local-package .header .logo { width: 72px; flex-basis: 72px; }
+  .local-package .header .logo { width: 66px; flex-basis: 66px; }
 }
 
 .local-package .footer-top .logo { width: 140px; flex: 0 1 140px; min-width: 0; }
@@ -146,8 +146,8 @@ html:has(.local-package) { scroll-padding-top: 116px; }
   display: flex;
   inline-size: fit-content;
   max-inline-size: 100%;
-  padding: 10px 16px;
-  gap: 12px;
+  padding: 10px 24px;
+  gap: 6px;
   justify-content: center;
   align-items: center;
   text-align: center;
