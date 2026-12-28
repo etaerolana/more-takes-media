@@ -47,7 +47,7 @@
       card.inert = !active;
       card.classList.toggle('is-active', active);
       buttons[i].setAttribute('aria-pressed', String(active));
-      card.getAnimations().forEach(animation => animation.cancel());
+      card.getAnimations({ subtree: true }).forEach(animation => animation.cancel());
     });
     if (previous < 0) return;
     const { player, cover } = players[previous];
@@ -56,24 +56,31 @@
       player.removeAttribute('src');
     }
     if (reducedMotion.matches) return;
-    const options = { duration: 720, easing: 'cubic-bezier(.42,0,.18,1)' };
-    const distance = direction * 100;
-    cards[previous].animate([
-      { opacity: 1, transform: 'translateX(0)' },
-      { opacity: 1, transform: 'translateX(' + -distance + '%)' }
+    const options = { duration: 980, easing: 'cubic-bezier(.42,0,.24,1)' };
+    const outgoing = cards[previous].querySelector('.case-frame');
+    const incoming = cards[current].querySelector('.case-frame');
+    const sweep = direction > 0 ? 'to right' : 'to left';
+    const mask = 'linear-gradient(' + sweep + ', transparent 25%, black 75%)';
+    cards[previous].animate([{ opacity: 1 }, { opacity: 1 }], options);
+    outgoing.querySelector('img').animate([
+      { transform: 'scale(1)', filter: 'blur(0)' },
+      { transform: 'scale(1.16)', filter: 'blur(6px)' }
     ], options);
-    cards[current].animate([
-      { transform: 'translateX(' + distance + '%)' },
-      { transform: 'translateX(0)' }
+    incoming.animate([
+      { maskImage: mask, maskSize: '300% 100%', maskPosition: direction > 0 ? '0% 50%' : '100% 50%' },
+      { maskImage: mask, maskSize: '300% 100%', maskPosition: direction > 0 ? '100% 50%' : '0% 50%' }
     ], options);
-    cards[current].querySelector('.gallery-play img').animate([
-      { transform: 'scale(1.12)' },
-      { transform: 'scale(1)' }
-    ], { ...options, duration: 1050 });
+    incoming.querySelector('img').animate([
+      { transform: 'scale(1.18)', filter: 'blur(5px)' },
+      { transform: 'scale(1)', filter: 'blur(0)' }
+    ], { ...options, duration: 1250 });
+    cards[previous].querySelector('.case-copy').animate([
+      { opacity: 1 }, { opacity: 0 }
+    ], { duration: 200, fill: 'forwards' });
     cards[current].querySelector('.case-copy').animate([
-      { opacity: 0, transform: 'translateY(14px)' },
+      { opacity: 0, transform: 'translateY(12px)' },
       { opacity: 1, transform: 'translateY(0)' }
-    ], { ...options, duration: 420, delay: 300, fill: 'backwards' });
+    ], { ...options, duration: 500, delay: 360, fill: 'backwards' });
   }
 
   const controls = document.createElement('div');

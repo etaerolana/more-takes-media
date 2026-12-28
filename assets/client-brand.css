@@ -4,7 +4,9 @@ html:has(.local-package) { scroll-padding-top: 116px; }
 .local-package .header .logo img { width: 100%; height: auto; max-height: 90px; object-fit: contain; }
 
 .local-package #work #cases {
-  background: linear-gradient(125deg, #f4effb, #e4d6f4);
+  background:
+    radial-gradient(ellipse at 50% 40%, #fff8, transparent 62%),
+    linear-gradient(125deg, #f4effb, #e4d6f4);
   border-radius: 4px;
   position: relative;
   padding: clamp(24px, 3vw, 48px);
@@ -44,7 +46,7 @@ html:has(.local-package) { scroll-padding-top: 116px; }
   width: min(100%, 960px);
   margin-inline: auto;
   display: grid;
-  overflow: clip;
+  overflow: visible;
   isolation: isolate;
 }
 .gallery-stage .case-card {
@@ -61,7 +63,7 @@ html:has(.local-package) { scroll-padding-top: 116px; }
 .gallery-stage .case-card { padding: 0; border: 0; background: transparent; }
 .gallery-stage .case-copy { padding: 0; }
 .gallery-stage .small-pill { display: none; }
-.gallery-stage .case-frame { box-shadow: 0 8px 18px #4e32632b; }
+.gallery-stage .case-frame { box-shadow: 0 22px 40px -18px #38244f66, 0 5px 12px #38244f1c; }
 .gallery-strip {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -143,7 +145,7 @@ html:has(.local-package) { scroll-padding-top: 116px; }
 }
 .gallery-play img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .gallery-play::after {
-  content: "▶";
+  content: "";
   position: absolute;
   inset: 50% auto auto 50%;
   transform: translate(-50%, -50%);
@@ -153,9 +155,21 @@ html:has(.local-package) { scroll-padding-top: 116px; }
   aspect-ratio: 1;
   background: #634489cc;
   color: white;
-  font-size: 24px;
+  box-shadow: 0 6px 16px #21142c45;
+  backdrop-filter: blur(8px);
   border-radius: 50%;
   transition: background .2s;
+}
+.gallery-play::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 50% auto auto 50%;
+  transform: translate(-40%, -50%);
+  width: clamp(16px, 1.6vw, 22px);
+  aspect-ratio: 1;
+  background: white;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 .gallery-play:hover::after { background: #573575; }
 .gallery-play:focus-visible { outline: 3px solid white; outline-offset: -6px; }
