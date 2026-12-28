@@ -95,6 +95,12 @@ html:has(.local-package) { scroll-padding-top: 100px; }
   display: grid;
   gap: clamp(12px, 1.5vw, 24px);
 }
+@media (min-width: 901px) {
+  .gallery-strip {
+    align-self: stretch;
+    align-content: space-between;
+  }
+}
 .gallery-strip button {
   display: grid;
   grid-template-columns: 48% 1fr;
