@@ -3,7 +3,7 @@ html:has(.local-package) { scroll-padding-top: 100px; }
 .local-package .header .logo { width: 96px; flex: 0 0 96px; }
 .local-package .header .logo img { width: 100%; height: auto; max-height: 90px; object-fit: contain; }
 
-.local-package #work #cases {
+.local-package #cases {
   background:
     radial-gradient(ellipse at 50% 40%, #fff8, transparent 62%),
     linear-gradient(125deg, #f4effb, #e4d6f4);
@@ -13,7 +13,7 @@ html:has(.local-package) { scroll-padding-top: 100px; }
   --corner: linear-gradient(#ac96c1, #ac96c1);
   --mark: clamp(12px, 1.4vw, 20px);
 }
-.local-package #work #cases::before {
+.local-package #cases::before {
   content: "";
   position: absolute;
   inset: clamp(10px, 1.25vw, 18px);
@@ -38,7 +38,7 @@ html:has(.local-package) { scroll-padding-top: 100px; }
 
 .local-package .footer-top .logo { width: 140px; flex: 0 1 140px; min-width: 0; }
 .local-package .footer-top .logo img { width: 100%; height: auto; max-height: none; }
-.local-package #work #cases {
+.local-package #cases {
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(12px, 2vw, 26px);
 }
